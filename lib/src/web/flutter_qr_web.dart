@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:core';
 import 'dart:html' as html;
-import 'dart:js_util';
+// import 'dart:js_util';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -133,9 +133,9 @@ class _WebQrViewState extends State<WebQrView> {
         _controller = QRViewControllerWeb(this);
         widget.onPlatformViewCreated(_controller!);
       }
-      var stream = await promiseToFuture(getUserMedia(constraints));
+      // var stream = await promiseToFuture(getUserMedia(constraints));
       widget.onPermissionSet?.call(_controller!, true);
-      _localStream = stream;
+      // _localStream = stream;
       video.srcObject = _localStream;
       video.setAttribute('playsinline',
           'true'); // required to tell iOS safari we don't want fullscreen
